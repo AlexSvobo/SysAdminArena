@@ -6,6 +6,14 @@ The simulator is at a solid checkpoint for save/share:
 - bridge queue refill/verifier/sync loop is functioning
 - osTicket integration path is functioning
 - expanded template catalog + runbooks are present
+- all-lab VM creation script now exists with optional unattended-install attempts
+- unattended answer-file generator now exists for Windows and Ubuntu assets
+- SERVICES01 automation script now exists for osTicket + endpoint + plugin deployment over SSH
+- orchestrator script now exists to chain host provisioning + services automation + blocker reporting in one run
+- orchestrator now supports compact report output files and optional non-zero fail-fast mode when blockers remain
+- SERVICES01 readiness checker now exists for post-wizard validation (setup lock-down, plugin enabled, API key presence)
+- orchestrator/readiness now support optional auto-remediation for plugin registration/enable + API key provisioning and can sync API key/endpoints into config.ps1
+- readiness/orchestrator can now run an endpoint event ingest->poll probe and optionally enforce it as a blocker for stricter ticket-ready verification
 
 ## Goal
 
@@ -49,13 +57,17 @@ Use two tracks:
 - state summary
 8. Bootstrap prints success report + next commands.
 
-## Proposed files to add next
+## Implemented bootstrap files
 
 - config.template.ps1
 - bootstrap/Install-SysAdminArena.ps1
 - bootstrap/Test-Prereqs.ps1
 - bootstrap/Initialize-Config.ps1
 - bootstrap/Run-SmokeTest.ps1
+- bootstrap/Finalize-TicketReady.ps1
+- bootstrap/Invoke-OneClickProvision.ps1
+- bootstrap/Generate-UnattendedAssets.ps1
+- bootstrap/Test-Services01Readiness.ps1
 - docs/quickstart-one-click.md
 
 ## First implementation milestone
