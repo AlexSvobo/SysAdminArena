@@ -1,0 +1,13 @@
+{
+  "name": "Advanced",
+  "description": "Long-form incident run with high-impact issues.",
+  "tickets": [
+    "SVC-02",
+    "DNS-03",
+    "DHCP-02",
+    "GPO-01",
+    "ACC-04",
+    "FS-03",
+    "FS-02"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Beginner",
+  "description": "Starter run with one ticket from each major category.",
+  "tickets": [
+    "ACC-02",
+    "DNS-01",
+    "FS-01",
+    "GPO-01",
+    "SVC-01"
+  ]
+}

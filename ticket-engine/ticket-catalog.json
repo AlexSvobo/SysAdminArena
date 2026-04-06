@@ -1,0 +1,102 @@
+{
+  "version": "1.0",
+  "updated": "2026-03-30",
+  "tickets": [
+    {
+      "id": "ACC-02",
+      "category": "accounts",
+      "name": "User account disabled",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-acc02-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    },
+    {
+      "id": "ACC-04",
+      "category": "accounts",
+      "name": "Wrong group membership",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-acc04-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    },
+    {
+      "id": "DNS-01",
+      "category": "dns",
+      "name": "Intranet A record deleted",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-dns01-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    },
+    {
+      "id": "DNS-02",
+      "category": "dns",
+      "name": "Forwarder broken",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-dns02-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    },
+    {
+      "id": "DNS-03",
+      "category": "dns",
+      "name": "Reverse zone missing",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-dns03-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    },
+    {
+      "id": "DHCP-02",
+      "category": "dns",
+      "name": "Wrong DHCP DNS option",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-dhcp02-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    },
+    {
+      "id": "FS-01",
+      "category": "fileservices",
+      "name": "HR share access broken",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-fs01-loop.ps1",
+      "runOn": ["MEMBERSRV01"],
+      "validated": true
+    },
+    {
+      "id": "FS-02",
+      "category": "fileservices",
+      "name": "Finance over-permissioned",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-fs02-loop.ps1",
+      "runOn": ["MEMBERSRV01"],
+      "validated": true
+    },
+    {
+      "id": "FS-03",
+      "category": "fileservices",
+      "name": "Share missing",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-fs03-loop.ps1",
+      "runOn": ["MEMBERSRV01"],
+      "validated": true
+    },
+    {
+      "id": "GPO-01",
+      "category": "gpo",
+      "name": "HR drive map link disabled",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-gpo01-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    },
+    {
+      "id": "SVC-01",
+      "category": "services",
+      "name": "Member service stopped",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-svc01-loop.ps1",
+      "runOn": ["MEMBERSRV01"],
+      "validated": true
+    },
+    {
+      "id": "SVC-02",
+      "category": "services",
+      "name": "DC DNS service stopped",
+      "runner": "C:\\SysAdminArena\\scenarios\\run-svc02-loop.ps1",
+      "runOn": ["DC01"],
+      "validated": true
+    }
+  ]
+}

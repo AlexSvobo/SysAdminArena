@@ -1,0 +1,422 @@
+{
+  "version": "1.2",
+  "templates": [
+    {
+      "id": "ACC-01",
+      "category": "accounts",
+      "name": "User account locked out",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\accounts\\acc-01-lockout.ps1",
+      "generatorArgs": {
+        "UserSam": "casey.diaz"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\accounts\\check-acc-01-lockout.ps1",
+      "verifierArgs": {
+        "UserSam": "casey.diaz"
+      },
+      "requesterName": "Casey Diaz",
+      "requesterEmail": "casey.diaz@corp.lab",
+      "subject": "[ACC-01] Account lockout - casey.diaz",
+      "messageTemplate": "User casey.diaz cannot sign in and receives an account lockout message. Please unlock access."
+    },
+    {
+      "id": "ACC-02",
+      "category": "accounts",
+      "name": "User account disabled",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\accounts\\acc-02-account-disabled.ps1",
+      "generatorArgs": {
+        "UserSam": "drew.reed"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\accounts\\check-acc-02-account-enabled.ps1",
+      "verifierArgs": {
+        "UserSam": "drew.reed"
+      },
+      "requesterName": "Drew Reed",
+      "requesterEmail": "drew.reed@corp.lab",
+      "subject": "[ACC-02] User account disabled - drew.reed",
+      "messageTemplate": "User drew.reed cannot sign in and reports their account appears disabled. Please restore access as soon as possible."
+    },
+    {
+      "id": "ACC-04",
+      "category": "accounts",
+      "name": "Wrong group membership",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\accounts\\acc-04-wrong-group-membership.ps1",
+      "generatorArgs": {
+        "UserSam": "avery.cooper",
+        "ExpectedGroup": "HR-Users",
+        "WrongGroup": "Finance-Users"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\accounts\\check-acc-04-group-membership.ps1",
+      "verifierArgs": {
+        "UserSam": "avery.cooper",
+        "ExpectedGroup": "HR-Users",
+        "WrongGroup": "Finance-Users"
+      },
+      "requesterName": "Avery Cooper",
+      "requesterEmail": "avery.cooper@corp.lab",
+      "subject": "[ACC-04] Wrong group membership - avery.cooper",
+      "messageTemplate": "User avery.cooper has incorrect access and appears to be in the wrong security groups. Please correct group membership."
+    },
+    {
+      "id": "DNS-01",
+      "category": "dns",
+      "name": "Intranet A record deleted",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\dns\\dns-01-intranet-a-record-deleted.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\dns\\check-dns-01-intranet-a-record.ps1",
+      "verifierArgs": {},
+      "requesterName": "Logan Price",
+      "requesterEmail": "logan.price@corp.lab",
+      "subject": "[DNS-01] Intranet site unreachable",
+      "messageTemplate": "Multiple users report that intranet.corp.lab is not reachable. Please investigate DNS records for intranet access."
+    },
+    {
+      "id": "DNS-02",
+      "category": "dns",
+      "name": "Forwarder broken",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\dns\\dns-02-forwarder-broken.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\dns\\check-dns-02-forwarder.ps1",
+      "verifierArgs": {
+        "ExpectedForwarders": [
+          "1.1.1.1",
+          "8.8.8.8"
+        ]
+      },
+      "requesterName": "Harper Scott",
+      "requesterEmail": "harper.scott@corp.lab",
+      "subject": "[DNS-02] External DNS resolution failing",
+      "messageTemplate": "Internal names resolve, but external hostnames are failing for many users. Please verify DNS forwarders on DC01."
+    },
+    {
+      "id": "DNS-03",
+      "category": "dns",
+      "name": "Reverse zone missing",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\dns\\dns-03-reverse-zone-missing.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\dns\\check-dns-03-reverse-zone.ps1",
+      "verifierArgs": {},
+      "requesterName": "Alex Rivera",
+      "requesterEmail": "alex.rivera@corp.lab",
+      "subject": "[DNS-03] Reverse lookups failing for core servers",
+      "messageTemplate": "Monitoring shows reverse DNS failures for core hosts. Recreate reverse lookup records for the lab subnet."
+    },
+    {
+      "id": "DHCP-02",
+      "category": "dhcp",
+      "name": "Wrong DHCP DNS option",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\dns\\dhcp-02-wrong-dns-option.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\dns\\check-dhcp-02-dns-option.ps1",
+      "verifierArgs": {},
+      "requesterName": "Jordan Lee",
+      "requesterEmail": "jordan.lee@corp.lab",
+      "subject": "[DHCP-02] Clients receiving wrong DNS servers",
+      "messageTemplate": "Newly renewed clients are receiving incorrect DNS server settings from DHCP scope options."
+    },
+    {
+      "id": "FS-01",
+      "category": "fileservices",
+      "name": "HR share access broken",
+      "host": "MEMBERSRV01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\fileservices\\fs-01-hr-share-access-broken.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\fileservices\\check-fs-01-hr-share-access.ps1",
+      "verifierArgs": {},
+      "requesterName": "Riley Carter",
+      "requesterEmail": "riley.carter@corp.lab",
+      "subject": "[FS-01] HR share access denied",
+      "messageTemplate": "HR staff cannot open the HR shared folder on MEMBERSRV01. Please restore access for HR groups."
+    },
+    {
+      "id": "FS-02",
+      "category": "fileservices",
+      "name": "Finance over-permissioned",
+      "host": "MEMBERSRV01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\fileservices\\fs-02-finance-overprivileged.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\fileservices\\check-fs-02-finance-overprivileged.ps1",
+      "verifierArgs": {},
+      "requesterName": "Parker Hughes",
+      "requesterEmail": "parker.hughes@corp.lab",
+      "subject": "[FS-02] Finance can edit HR share",
+      "messageTemplate": "Finance users appear to have elevated access to HR data. Remove over-privileged access while preserving HR access."
+    },
+    {
+      "id": "FS-03",
+      "category": "fileservices",
+      "name": "Share missing",
+      "host": "MEMBERSRV01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\fileservices\\fs-03-share-missing.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\fileservices\\check-fs-03-share-exists.ps1",
+      "verifierArgs": {},
+      "requesterName": "Riley Carter",
+      "requesterEmail": "riley.carter@corp.lab",
+      "subject": "[FS-03] HR share missing",
+      "messageTemplate": "The HR shared folder is missing from the network path on MEMBERSRV01. Restore the share and path."
+    },
+    {
+      "id": "GPO-01",
+      "category": "gpo",
+      "name": "HR drive map link disabled",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\gpo\\gpo-01-hr-drive-map-link-disabled.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\gpo\\check-gpo-01-hr-drive-map.ps1",
+      "verifierArgs": {},
+      "requesterName": "Riley Carter",
+      "requesterEmail": "riley.carter@corp.lab",
+      "subject": "[GPO-01] HR drive mapping not applying",
+      "messageTemplate": "HR users no longer receive their H: drive mapping. Validate GPO link and policy settings for the HR OU."
+    },
+    {
+      "id": "SVC-01",
+      "category": "services",
+      "name": "Member service stopped",
+      "host": "MEMBERSRV01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\services\\svc-01-member-service-stopped.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\services\\check-svc-01-member-service.ps1",
+      "verifierArgs": {},
+      "requesterName": "Alex Rivera",
+      "requesterEmail": "alex.rivera@corp.lab",
+      "subject": "[SVC-01] Critical member service stopped",
+      "messageTemplate": "A required service on MEMBERSRV01 has stopped. Restore service startup and runtime state."
+    },
+    {
+      "id": "SVC-02",
+      "category": "services",
+      "name": "DC DNS service stopped",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\services\\svc-02-dns-service-stopped.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\services\\check-svc-02-dns-service.ps1",
+      "verifierArgs": {},
+      "requesterName": "Alex Rivera",
+      "requesterEmail": "alex.rivera@corp.lab",
+      "subject": "[SVC-02] DNS service outage on DC01",
+      "messageTemplate": "Core name resolution on DC01 is degraded because the DNS service is not running. Restore DNS service health."
+    },
+    {
+      "id": "ACC-05",
+      "category": "accounts",
+      "name": "User account locked out",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\accounts\\acc-01-lockout.ps1",
+      "generatorArgs": {
+        "UserSam": "dakota.gray"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\accounts\\check-acc-01-lockout.ps1",
+      "verifierArgs": {
+        "UserSam": "dakota.gray"
+      },
+      "requesterName": "Dakota Gray",
+      "requesterEmail": "dakota.gray@corp.lab",
+      "subject": "[ACC-05] Account lockout - dakota.gray",
+      "messageTemplate": "User dakota.gray is locked out and cannot access email or line-of-business apps. Please unlock the account."
+    },
+    {
+      "id": "ACC-06",
+      "category": "accounts",
+      "name": "User account disabled",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\accounts\\acc-02-account-disabled.ps1",
+      "generatorArgs": {
+        "UserSam": "skyler.fox"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\accounts\\check-acc-02-account-enabled.ps1",
+      "verifierArgs": {
+        "UserSam": "skyler.fox"
+      },
+      "requesterName": "Skyler Fox",
+      "requesterEmail": "skyler.fox@corp.lab",
+      "subject": "[ACC-06] User account disabled - skyler.fox",
+      "messageTemplate": "User skyler.fox cannot sign in because the account is disabled. Restore access for payroll operations."
+    },
+    {
+      "id": "ACC-07",
+      "category": "accounts",
+      "name": "Wrong group membership",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\accounts\\acc-04-wrong-group-membership.ps1",
+      "generatorArgs": {
+        "UserSam": "reese.james",
+        "ExpectedGroup": "Marketing-Users",
+        "WrongGroup": "Finance-Users"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\accounts\\check-acc-04-group-membership.ps1",
+      "verifierArgs": {
+        "UserSam": "reese.james",
+        "ExpectedGroup": "Marketing-Users",
+        "WrongGroup": "Finance-Users"
+      },
+      "requesterName": "Reese James",
+      "requesterEmail": "reese.james@corp.lab",
+      "subject": "[ACC-07] Wrong group membership - reese.james",
+      "messageTemplate": "User reese.james has incorrect security group membership and cannot access the marketing workspace. Correct AD group membership."
+    },
+    {
+      "id": "ACC-08",
+      "category": "accounts",
+      "name": "Wrong group membership",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\accounts\\acc-04-wrong-group-membership.ps1",
+      "generatorArgs": {
+        "UserSam": "elliot.wood",
+        "ExpectedGroup": "Finance-Users",
+        "WrongGroup": "HR-Users"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\accounts\\check-acc-04-group-membership.ps1",
+      "verifierArgs": {
+        "UserSam": "elliot.wood",
+        "ExpectedGroup": "Finance-Users",
+        "WrongGroup": "HR-Users"
+      },
+      "requesterName": "Elliot Wood",
+      "requesterEmail": "elliot.wood@corp.lab",
+      "subject": "[ACC-08] Wrong group membership - elliot.wood",
+      "messageTemplate": "User elliot.wood is missing expected finance permissions and appears assigned to the wrong department group. Fix membership."
+    },
+    {
+      "id": "DNS-04",
+      "category": "dns",
+      "name": "Intranet A record deleted",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\dns\\dns-01-intranet-a-record-deleted.ps1",
+      "generatorArgs": {
+        "ZoneName": "corp.lab",
+        "RecordName": "intranet"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\dns\\check-dns-01-intranet-a-record.ps1",
+      "verifierArgs": {
+        "ZoneName": "corp.lab",
+        "RecordName": "intranet",
+        "ExpectedIPv4": "192.168.100.20"
+      },
+      "requesterName": "Parker Hughes",
+      "requesterEmail": "parker.hughes@corp.lab",
+      "subject": "[DNS-04] Intranet resolution outage impacting finance",
+      "messageTemplate": "Finance users cannot reach intranet.corp.lab and internal dashboards are offline. Restore intranet DNS A record resolution."
+    },
+    {
+      "id": "DHCP-03",
+      "category": "dhcp",
+      "name": "Wrong DHCP DNS option",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\dns\\dhcp-02-wrong-dns-option.ps1",
+      "generatorArgs": {
+        "ScopeId": "192.168.100.0",
+        "WrongDns": "127.0.0.1"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\dns\\check-dhcp-02-dns-option.ps1",
+      "verifierArgs": {
+        "ScopeId": "192.168.100.0",
+        "ExpectedDns": "192.168.100.10"
+      },
+      "requesterName": "Taylor Nguyen",
+      "requesterEmail": "taylor.nguyen@corp.lab",
+      "subject": "[DHCP-03] New clients receiving bad DNS settings",
+      "messageTemplate": "Newly connected clients are receiving invalid DNS settings from DHCP and cannot browse internal resources. Correct scope DNS options."
+    },
+    {
+      "id": "FS-04",
+      "category": "fileservices",
+      "name": "HR share write access broken",
+      "host": "MEMBERSRV01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\fileservices\\fs-01-hr-share-access-broken.ps1",
+      "generatorArgs": {
+        "ShareName": "HR",
+        "TargetAccount": "CORP\\FS-HR-Write"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\fileservices\\check-fs-01-hr-share-access.ps1",
+      "verifierArgs": {
+        "ShareName": "HR",
+        "ExpectedReadAccount": "CORP\\FS-HR-Read",
+        "ExpectedWriteAccount": "CORP\\FS-HR-Write"
+      },
+      "requesterName": "Riley Carter",
+      "requesterEmail": "riley.carter@corp.lab",
+      "subject": "[FS-04] HR can read but cannot update shared files",
+      "messageTemplate": "HR staff can open files on the HR share but cannot save updates. Restore write-path permissions for the HR share."
+    },
+    {
+      "id": "FS-05",
+      "category": "fileservices",
+      "name": "Marketing over-permissioned on HR share",
+      "host": "MEMBERSRV01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\fileservices\\fs-02-finance-overprivileged.ps1",
+      "generatorArgs": {
+        "ShareName": "HR",
+        "Path": "C:\\Shares\\HR",
+        "FinanceGroup": "CORP\\Marketing-Users"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\fileservices\\check-fs-02-finance-overprivileged.ps1",
+      "verifierArgs": {
+        "ShareName": "HR",
+        "Path": "C:\\Shares\\HR",
+        "FinanceGroup": "CORP\\Marketing-Users"
+      },
+      "requesterName": "Logan Price",
+      "requesterEmail": "logan.price@corp.lab",
+      "subject": "[FS-05] Marketing users can edit HR documents",
+      "messageTemplate": "Marketing users unexpectedly have elevated edit access on the HR share. Remove excessive permissions and preserve HR access."
+    },
+    {
+      "id": "GPO-02",
+      "category": "gpo",
+      "name": "HR drive map link disabled",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\gpo\\gpo-01-hr-drive-map-link-disabled.ps1",
+      "generatorArgs": {},
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\gpo\\check-gpo-01-hr-drive-map.ps1",
+      "verifierArgs": {},
+      "requesterName": "Jamie Bennett",
+      "requesterEmail": "jamie.bennett@corp.lab",
+      "subject": "[GPO-02] New HR users not receiving H: drive mapping",
+      "messageTemplate": "New HR users are signing in without their expected H: drive mapping. Restore GPO link and policy values for HR OU."
+    },
+    {
+      "id": "SVC-03",
+      "category": "services",
+      "name": "Member service stopped",
+      "host": "MEMBERSRV01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\services\\svc-01-member-service-stopped.ps1",
+      "generatorArgs": {
+        "ServiceName": "Spooler"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\services\\check-svc-01-member-service.ps1",
+      "verifierArgs": {
+        "ServiceName": "Spooler"
+      },
+      "requesterName": "Jamie Bennett",
+      "requesterEmail": "jamie.bennett@corp.lab",
+      "subject": "[SVC-03] HR print queue service outage",
+      "messageTemplate": "HR cannot print onboarding documents because the print spooler on MEMBERSRV01 is down. Restore service health."
+    },
+    {
+      "id": "SVC-04",
+      "category": "services",
+      "name": "DC DNS service stopped",
+      "host": "DC01",
+      "generatorScript": "C:\\SysAdminArena\\ticket-engine\\problem-generators\\services\\svc-02-dns-service-stopped.ps1",
+      "generatorArgs": {
+        "ServiceName": "DNS"
+      },
+      "verifierScript": "C:\\SysAdminArena\\ticket-engine\\verifiers\\services\\check-svc-02-dns-service.ps1",
+      "verifierArgs": {
+        "ServiceName": "DNS"
+      },
+      "requesterName": "Taylor Nguyen",
+      "requesterEmail": "taylor.nguyen@corp.lab",
+      "subject": "[SVC-04] Name resolution outage across departments",
+      "messageTemplate": "Multiple teams cannot resolve internal names because DNS service on DC01 is down. Restore DNS service and startup settings."
+    }
+  ]
+}

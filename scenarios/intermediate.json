@@ -1,0 +1,12 @@
+{
+  "name": "Intermediate",
+  "description": "Broader ticket mix with access, DNS, and service regressions.",
+  "tickets": [
+    "ACC-04",
+    "DNS-02",
+    "DNS-03",
+    "FS-02",
+    "SVC-02",
+    "DHCP-02"
+  ]
+}

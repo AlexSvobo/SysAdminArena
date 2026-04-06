@@ -1,0 +1,21 @@
+GivenName,Surname,SamAccountName,Department,Title,ManagerSam,OU,Groups,Password,UPN
+Alex,Rivera,alex.rivera,IT,IT Manager,,IT,"IT-Admins",UserTemp@123,alex.rivera@corp.lab
+Jordan,Lee,jordan.lee,IT,Helpdesk Technician,alex.rivera,IT,"IT-Admins",UserTemp@123,jordan.lee@corp.lab
+Morgan,Patel,morgan.patel,IT,Helpdesk Technician,alex.rivera,IT,"IT-Admins",UserTemp@123,morgan.patel@corp.lab
+Taylor,Nguyen,taylor.nguyen,IT,System Administrator,alex.rivera,IT,"IT-Admins",UserTemp@123,taylor.nguyen@corp.lab
+Riley,Carter,riley.carter,HR,HR Manager,,HR,"HR-Users;FS-HR-Write",UserTemp@123,riley.carter@corp.lab
+Jamie,Bennett,jamie.bennett,HR,HR Generalist,riley.carter,HR,"HR-Users;FS-HR-Read",UserTemp@123,jamie.bennett@corp.lab
+Casey,Diaz,casey.diaz,HR,HR Coordinator,riley.carter,HR,"HR-Users;FS-HR-Read",UserTemp@123,casey.diaz@corp.lab
+Avery,Cooper,avery.cooper,HR,HR Specialist,riley.carter,HR,"HR-Users;FS-HR-Read",UserTemp@123,avery.cooper@corp.lab
+Parker,Hughes,parker.hughes,Finance,Finance Manager,,Finance,"Finance-Users",UserTemp@123,parker.hughes@corp.lab
+Drew,Reed,drew.reed,Finance,Accountant,parker.hughes,Finance,"Finance-Users",UserTemp@123,drew.reed@corp.lab
+Skyler,Fox,skyler.fox,Finance,Payroll Specialist,parker.hughes,Finance,"Finance-Users",UserTemp@123,skyler.fox@corp.lab
+Quinn,Long,quinn.long,Finance,Financial Analyst,parker.hughes,Finance,"Finance-Users",UserTemp@123,quinn.long@corp.lab
+Logan,Price,logan.price,Marketing,Marketing Manager,,Marketing,"Marketing-Users",UserTemp@123,logan.price@corp.lab
+Dakota,Gray,dakota.gray,Marketing,Marketing Specialist,logan.price,Marketing,"Marketing-Users",UserTemp@123,dakota.gray@corp.lab
+Reese,James,reese.james,Marketing,Content Strategist,logan.price,Marketing,"Marketing-Users",UserTemp@123,reese.james@corp.lab
+Emerson,Ross,emerson.ross,Marketing,Campaign Analyst,logan.price,Marketing,"Marketing-Users",UserTemp@123,emerson.ross@corp.lab
+Noah,King,noah.king,HR,HR Assistant,riley.carter,HR,"HR-Users;FS-HR-Read",UserTemp@123,noah.king@corp.lab
+Harper,Scott,harper.scott,IT,Service Desk Analyst,alex.rivera,IT,"IT-Admins",UserTemp@123,harper.scott@corp.lab
+Elliot,Wood,elliot.wood,Finance,Accounts Payable,parker.hughes,Finance,"Finance-Users",UserTemp@123,elliot.wood@corp.lab
+Rowan,Turner,rowan.turner,Marketing,SEO Analyst,logan.price,Marketing,"Marketing-Users",UserTemp@123,rowan.turner@corp.lab

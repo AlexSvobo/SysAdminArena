@@ -1,0 +1,39 @@
+# OS/editor noise
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak
+*.orig
+
+# Local secrets and machine-specific config
+config.ps1
+*.local.ps1
+.env
+.env.*
+
+# Large lab payloads
+isos/
+offline-deps/
+
+# VM artifacts (keep provisioning scripts under vms/)
+vms/**/*.vdi
+vms/**/*.vmdk
+vms/**/*.vhd
+vms/**/*.vhdx
+vms/**/*.vbox
+vms/**/*.vbox-prev
+vms/**/*.nvram
+vms/**/*.sav
+vms/**/Logs/
+vms/**/Snapshots/
+
+# Bridge runtime files
+ticket-engine/bridge/bridge-state.json
+ticket-engine/bridge/logs/
+ticket-engine/bridge/*.log
+ticket-engine/bridge/*.cursor
+
+# osTicket automation endpoint runtime data
+ticket-engine/osticket-automation-endpoint/data/
+ticket-engine/osticket-automation-endpoint/*.db
+ticket-engine/osticket-automation-endpoint/*.sqlite
