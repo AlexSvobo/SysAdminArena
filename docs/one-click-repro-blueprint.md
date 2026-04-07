@@ -14,6 +14,8 @@ The simulator is at a solid checkpoint for save/share:
 - SERVICES01 readiness checker now exists for post-wizard validation (setup lock-down, plugin enabled, API key presence)
 - orchestrator/readiness now support optional auto-remediation for plugin registration/enable + API key provisioning and can sync API key/endpoints into config.ps1
 - readiness/orchestrator can now run an endpoint event ingest->poll probe and optionally enforce it as a blocker for stricter ticket-ready verification
+- orchestrator can now request finalizer real osTicket smoke validation so strict runs check actual API ticket creation path
+- readiness/orchestrator can now optionally require plugin-origin event evidence from endpoint history to confirm osTicket plugin signal flow has been observed
 
 ## Goal
 
@@ -66,6 +68,7 @@ Use two tracks:
 - bootstrap/Run-SmokeTest.ps1
 - bootstrap/Finalize-TicketReady.ps1
 - bootstrap/Invoke-OneClickProvision.ps1
+- bootstrap/Invoke-OneClickStrict.ps1
 - bootstrap/Generate-UnattendedAssets.ps1
 - bootstrap/Test-Services01Readiness.ps1
 - docs/quickstart-one-click.md

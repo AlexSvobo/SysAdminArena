@@ -14,13 +14,25 @@ Single-command orchestrator (preferred for maximum automation):
 
 powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickProvision.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword"
 
+Single-command strict profile wrapper (recommended operator path):
+
+powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickStrict.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword"
+
+Enable plugin-origin evidence enforcement in strict wrapper (recommended after at least one close/hint event exists):
+
+powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickStrict.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword" -RequirePluginEvidence
+
 Strict fail-fast mode with machine-readable report file:
 
 powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickProvision.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword" -CompactReport -ReportPath reports\oneclick-latest.json -FailOnBlockers -AsJson
 
 Strict mode with endpoint event round-trip probe enforcement:
 
-powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickProvision.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword" -RunServices01EventProbe -RequireServices01EventProbe -CompactReport -ReportPath reports\oneclick-latest.json -FailOnBlockers -AsJson
+powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickProvision.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword" -RunServices01EventProbe -RequireServices01EventProbe -UseRealOsTicketSmokeInFinalize -CompactReport -ReportPath reports\oneclick-latest.json -FailOnBlockers -AsJson
+
+Optional stricter plugin-signal evidence gate (recommended after you have worked at least one ticket close or hint command in UI):
+
+powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickProvision.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword" -RunServices01EventProbe -RequireServices01EventProbe -RunServices01PluginEventScan -RequireServices01PluginEventSeen -ServicesPluginEventScanLimit 1000 -UseRealOsTicketSmokeInFinalize -CompactReport -ReportPath reports\oneclick-latest.json -FailOnBlockers -AsJson
 
 If you run orchestrator before completing the osTicket web wizard/plugin/API key, temporarily relax readiness blockers:
 
@@ -32,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneCl
 
 After wizard completion, try automatic plugin/API remediation and sync API key + endpoints into config.ps1:
 
-powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickProvision.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword" -TryServices01AutoRemediation -SyncServicesApiKeyToConfig -RunServices01EventProbe -RequireServices01EventProbe -ApplyServices01Lockdown -CompactReport -ReportPath reports\oneclick-ready.json -FailOnBlockers -AsJson
+powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Invoke-OneClickProvision.ps1 -ServicesOsTicketDbPassword "ChangeMe-StrongPassword" -TryServices01AutoRemediation -SyncServicesApiKeyToConfig -RunServices01EventProbe -RequireServices01EventProbe -UseRealOsTicketSmokeInFinalize -ApplyServices01Lockdown -CompactReport -ReportPath reports\oneclick-ready.json -FailOnBlockers -AsJson
 
 If you want it to try remote finalizer on CLIENT01 (when WinRM is ready):
 
@@ -92,6 +104,10 @@ If you want readiness to attempt plugin registration/enable and API key provisio
 
 powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Test-Services01Readiness.ps1 -ServicesHost 192.168.100.60 -ServicesUser arenaadmin -OsTicketDbPassword "ChangeMe-StrongPassword" -AutoRegisterPlugin -AutoEnablePlugin -AutoProvisionApiKey -IncludeApiKeyInOutput -RunEventIngestProbe -RequireEventIngestRoundTrip -ApplyLockdown -AsJson
 
+Optional plugin-origin event evidence check from endpoint history:
+
+powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Test-Services01Readiness.ps1 -ServicesHost 192.168.100.60 -ServicesUser arenaadmin -OsTicketDbPassword "ChangeMe-StrongPassword" -RunPluginOriginEventScan -RequirePluginOriginEventSeen -PluginOriginEventScanLimit 1000 -AsJson
+
 Then run finalizer with integrated SERVICES01 provisioning:
 
 $cred = Get-Credential -UserName CORP\Administrator
@@ -122,3 +138,4 @@ powershell -ExecutionPolicy Bypass -File C:\SysAdminArena\bootstrap\Install-SysA
 - osTicket web installer remains a one-time manual boundary.
 - Plugin auto-registration/enable and API key auto-provision can be attempted by readiness automation. If plugin registration still fails, open osTicket Admin -> Manage -> Plugins once and rerun readiness.
 - Endpoint event round-trip probe can be enforced via readiness/orchestrator flags to verify ingest->poll behavior, not only service health.
+- Plugin-origin event scan validates that endpoint history contains events emitted by source osticket-plugin; this is most useful after at least one close/hint action has occurred in osTicket UI.

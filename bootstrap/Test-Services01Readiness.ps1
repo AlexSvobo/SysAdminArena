@@ -14,12 +14,15 @@ param(
     [bool]$RequireSetupRemoved = $true,
     [bool]$RequireEndpointHealthy = $true,
     [bool]$RequireEventIngestRoundTrip = $false,
+    [bool]$RequirePluginOriginEventSeen = $false,
     [bool]$RequireApiKeyForClient = $true,
     [switch]$AutoEnablePlugin,
     [switch]$AutoRegisterPlugin,
     [switch]$AutoProvisionApiKey,
     [switch]$IncludeApiKeyInOutput,
     [switch]$RunEventIngestProbe,
+    [switch]$RunPluginOriginEventScan,
+    [int]$PluginOriginEventScanLimit = 500,
     [switch]$ApplyLockdown,
     [switch]$AsJson
 )
@@ -113,6 +116,8 @@ AUTO_REGISTER_PLUGIN="__AUTO_REGISTER_PLUGIN__"
 AUTO_PROVISION_API_KEY="__AUTO_PROVISION_API_KEY__"
 INCLUDE_API_KEY_OUTPUT="__INCLUDE_API_KEY_OUTPUT__"
 RUN_EVENT_PROBE="__RUN_EVENT_PROBE__"
+RUN_PLUGIN_EVENT_SCAN="__RUN_PLUGIN_EVENT_SCAN__"
+PLUGIN_EVENT_SCAN_LIMIT="__PLUGIN_EVENT_SCAN_LIMIT__"
 
 OST_ROOT="/var/www/html/osticket"
 OST_CONFIG="$OST_ROOT/include/ost-config.php"
@@ -133,6 +138,12 @@ probe_ingest_accepted=""
 probe_events_http=""
 probe_seen="0"
 probe_error=""
+
+plugin_event_scan_run="0"
+plugin_event_http=""
+plugin_event_count="0"
+plugin_event_found="0"
+plugin_event_error=""
 
 if [ "$RUN_EVENT_PROBE" = "1" ]; then
     probe_run="1"
@@ -167,6 +178,42 @@ JSON
     fi
 
     rm -f /tmp/bridge_probe_ingest.json /tmp/bridge_probe_events.json || true
+fi
+
+if ! [[ "$PLUGIN_EVENT_SCAN_LIMIT" =~ ^[0-9]+$ ]]; then
+    PLUGIN_EVENT_SCAN_LIMIT="500"
+fi
+if [ "$PLUGIN_EVENT_SCAN_LIMIT" -lt 1 ]; then
+    PLUGIN_EVENT_SCAN_LIMIT="500"
+fi
+if [ "$PLUGIN_EVENT_SCAN_LIMIT" -gt 5000 ]; then
+    PLUGIN_EVENT_SCAN_LIMIT="5000"
+fi
+
+if [ "$RUN_PLUGIN_EVENT_SCAN" = "1" ]; then
+    plugin_event_scan_run="1"
+
+    if [ -n "$BRIDGE_TOKEN" ]; then
+        plugin_event_http=$(curl -s -m 8 -o /tmp/bridge_plugin_scan.json -w "%{http_code}" -H "Authorization: Bearer ${BRIDGE_TOKEN}" "http://127.0.0.1:${ENDPOINT_PORT}/bridge/v1/events?since=&limit=${PLUGIN_EVENT_SCAN_LIMIT}" || true)
+    else
+        plugin_event_http=$(curl -s -m 8 -o /tmp/bridge_plugin_scan.json -w "%{http_code}" "http://127.0.0.1:${ENDPOINT_PORT}/bridge/v1/events?since=&limit=${PLUGIN_EVENT_SCAN_LIMIT}" || true)
+    fi
+
+    if [ -f /tmp/bridge_plugin_scan.json ]; then
+        plugin_event_count=$(grep -o '"source":"osticket-plugin"' /tmp/bridge_plugin_scan.json | wc -l | tr -d ' ' || true)
+    fi
+
+    if [ -z "$plugin_event_count" ]; then
+        plugin_event_count="0"
+    fi
+
+    if [ "$plugin_event_count" -ge 1 ] 2>/dev/null; then
+        plugin_event_found="1"
+    else
+        plugin_event_error="no plugin-origin events observed in sampled endpoint history"
+    fi
+
+    rm -f /tmp/bridge_plugin_scan.json || true
 fi
 
 config_exists=0
@@ -305,6 +352,11 @@ echo "probe_ingest_accepted=$probe_ingest_accepted"
 echo "probe_events_http=$probe_events_http"
 echo "probe_seen=$probe_seen"
 echo "probe_error=$probe_error"
+echo "plugin_event_scan_run=$plugin_event_scan_run"
+echo "plugin_event_http=$plugin_event_http"
+echo "plugin_event_count=$plugin_event_count"
+echo "plugin_event_found=$plugin_event_found"
+echo "plugin_event_error=$plugin_event_error"
 echo "config_exists=$config_exists"
 echo "setup_exists=$setup_exists"
 echo "plugin_files_present=$plugin_files_present"
@@ -336,6 +388,8 @@ $replacements = @{
     "__AUTO_PROVISION_API_KEY__" = (if ($AutoProvisionApiKey) { "1" } else { "0" })
     "__INCLUDE_API_KEY_OUTPUT__" = (if ($IncludeApiKeyInOutput) { "1" } else { "0" })
     "__RUN_EVENT_PROBE__" = (if ($RunEventIngestProbe -or $RequireEventIngestRoundTrip) { "1" } else { "0" })
+    "__RUN_PLUGIN_EVENT_SCAN__" = (if ($RunPluginOriginEventScan -or $RequirePluginOriginEventSeen) { "1" } else { "0" })
+    "__PLUGIN_EVENT_SCAN_LIMIT__" = [string]$PluginOriginEventScanLimit
 }
 
 foreach ($key in $replacements.Keys) {
@@ -408,6 +462,29 @@ if ($RequireEventIngestRoundTrip -and -not $probeRan) {
         $probeDetails += " error=$([string]$kv['probe_error'])"
     }
     Add-Check -Name "BridgeEndpointProbeRoundTrip" -Passed $probeRoundTripOk -Severity $probeSeverity -Details $probeDetails
+}
+
+$pluginEventScanRan = ($kv["plugin_event_scan_run"] -eq "1")
+$pluginEventSeverity = if ($RequirePluginOriginEventSeen) { "error" } else { "warning" }
+
+if ($RequirePluginOriginEventSeen -and -not $pluginEventScanRan) {
+    Add-Check -Name "PluginOriginEventObserved" -Passed $false -Severity "error" -Details "Plugin-origin event scan was required but did not run."
+} elseif ($pluginEventScanRan) {
+    $pluginEventHttp = [string]$kv["plugin_event_http"]
+    $pluginEventCountText = [string]$kv["plugin_event_count"]
+    $pluginEventCount = 0
+    if ($pluginEventCountText -match '^\d+$') {
+        $pluginEventCount = [int]$pluginEventCountText
+    }
+
+    $pluginEventFound = ($kv["plugin_event_found"] -eq "1")
+    $pluginEventOk = ($pluginEventHttp -match '^(2|3)\d\d$') -and $pluginEventFound
+    $pluginEventDetails = "http=$pluginEventHttp count=$pluginEventCount"
+    if (-not [string]::IsNullOrWhiteSpace([string]$kv["plugin_event_error"])) {
+        $pluginEventDetails += " error=$([string]$kv['plugin_event_error'])"
+    }
+
+    Add-Check -Name "PluginOriginEventObserved" -Passed $pluginEventOk -Severity $pluginEventSeverity -Details $pluginEventDetails
 }
 
 $configExists = ($kv["config_exists"] -eq "1")
@@ -497,6 +574,13 @@ $result = [pscustomobject]@{
         eventsHttp = [string]$kv["probe_events_http"]
         seen = ($kv["probe_seen"] -eq "1")
         error = [string]$kv["probe_error"]
+    }
+    pluginEventScan = [pscustomobject]@{
+        ran = $pluginEventScanRan
+        http = [string]$kv["plugin_event_http"]
+        count = [string]$kv["plugin_event_count"]
+        found = ($kv["plugin_event_found"] -eq "1")
+        error = [string]$kv["plugin_event_error"]
     }
     checks = $checks
     next = if ($failedErrors.Count -eq 0) {

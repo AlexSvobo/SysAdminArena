@@ -20,6 +20,10 @@ param(
     [switch]$SyncServicesApiKeyToConfig,
     [switch]$RunServices01EventProbe,
     [switch]$RequireServices01EventProbe,
+    [switch]$RunServices01PluginEventScan,
+    [switch]$RequireServices01PluginEventSeen,
+    [int]$ServicesPluginEventScanLimit = 500,
+    [switch]$UseRealOsTicketSmokeInFinalize,
     [string]$ServicesSshHost = "",
     [string]$ServicesSshUser = "",
     [string]$ServicesApiClientIp = "",
@@ -261,6 +265,9 @@ if (-not $SkipServices01ReadinessCheck) {
                 RequireApiKeyForClient = (-not $AllowServices01ApiKeyMissing)
                 RequireEventIngestRoundTrip = $RequireServices01EventProbe
                 RunEventIngestProbe = ($RunServices01EventProbe -or $RequireServices01EventProbe)
+                RequirePluginOriginEventSeen = $RequireServices01PluginEventSeen
+                RunPluginOriginEventScan = ($RunServices01PluginEventScan -or $RequireServices01PluginEventSeen)
+                PluginOriginEventScanLimit = $ServicesPluginEventScanLimit
                 ApplyLockdown = $ApplyServices01Lockdown
                 AutoEnablePlugin = $TryServices01AutoRemediation
                 AutoRegisterPlugin = $TryServices01AutoRemediation
@@ -408,6 +415,10 @@ if ($onOperatorSeat) {
             $finalizeParams.Credential = $DomainCredential
         }
 
+        if ($UseRealOsTicketSmokeInFinalize) {
+            $finalizeParams.UseRealOsTicketSmokeTest = $true
+        }
+
         $finalizeRaw = & $finalizeScript @finalizeParams
         $finalizeResult = Convert-MaybeJson -InputValue $finalizeRaw
         $ok = $false
@@ -430,9 +441,20 @@ if ($onOperatorSeat) {
     } else {
         try {
             $finalizeRaw = Invoke-Command -ComputerName $operatorHost -Credential $ClientFinalizeCredential -ScriptBlock {
-                param($ScriptPath, $ConfigPathRemote, $TargetActiveRemote)
-                & $ScriptPath -ConfigPath $ConfigPathRemote -TargetActive $TargetActiveRemote -AsJson
-            } -ArgumentList $finalizeScript, $ConfigPath, $TargetActive -ErrorAction Stop
+                param($ScriptPath, $ConfigPathRemote, $TargetActiveRemote, $UseRealSmokeRemote)
+
+                $params = @{
+                    ConfigPath = $ConfigPathRemote
+                    TargetActive = $TargetActiveRemote
+                    AsJson = $true
+                }
+
+                if ($UseRealSmokeRemote) {
+                    $params.UseRealOsTicketSmokeTest = $true
+                }
+
+                & $ScriptPath @params
+            } -ArgumentList $finalizeScript, $ConfigPath, $TargetActive, [bool]$UseRealOsTicketSmokeInFinalize -ErrorAction Stop
 
             $finalizeResult = Convert-MaybeJson -InputValue ($finalizeRaw | Out-String)
             $ok = $false
